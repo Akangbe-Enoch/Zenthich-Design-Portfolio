@@ -1,0 +1,93 @@
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #0D0D1A;
+    color: #E0E0E0;
+}
+.glass-effect {
+    background: rgba(255, 255, 255, 0.05);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.section-fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+.section-fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+.testimonial-container::-webkit-scrollbar {
+    height: 4px;
+}
+.testimonial-container::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+}
+.testimonial-container::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+}
+.video-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+}
+
+.testimonial-container-fade {
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+}
+.service-card-content {
+    transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
+.service-card-details {
+    opacity: 0;
+    transform: translateY(10px);
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
+.service-card-wrapper:hover .service-card-content {
+    opacity: 0;
+    transform: translateY(-10px);
+}
+.service-card-wrapper:hover .service-card-details {
+    opacity: 1;
+    transform: translateY(0);
+}
+.service-card-wrapper {
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.service-card-wrapper:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 40px rgba(100, 100, 255, 0.2);
+    z-index: 10;
+}
+
+#projectModal.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+#modalContent {
+    transform: scale(1);
+}
+#projectModal.visible #modalContent {
+    transform: scale(1);
+}
